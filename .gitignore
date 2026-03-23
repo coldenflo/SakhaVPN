@@ -1,0 +1,16 @@
+config.py
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+clients_db.json
+pending_payments.json
+referrals_db.json
+user_db.json
+admin_requests.json
+bot.log
+*.log
