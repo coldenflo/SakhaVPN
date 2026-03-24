@@ -1,0 +1,15 @@
+[Unit]
+Description=SakhaVPN FastAPI Backend
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/sakhavpn
+ExecStart=/opt/sakhavpn/.venv/bin/python /opt/sakhavpn/backend.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -14,3 +14,5 @@ user_db.json
 admin_requests.json
 bot.log
 *.log
+*.db
+.pytest_cache/

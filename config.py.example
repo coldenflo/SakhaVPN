@@ -1,7 +1,118 @@
-# Copy to config.py and fill values
+# Copy to config.py for local fallback mode.
+# Production secrets should be supplied through environment variables.
 TELEGRAM_BOT_TOKEN = "TOKEN_HERE"
 ADMIN_TELEGRAM_IDS = [123456789]
 ADMIN_TELEGRAM_USERNAMES = ["admin"]
+
+# Backend / infrastructure
+BACKEND_API_TOKEN = "CHANGE_ME"
+BACKEND_HOST = "0.0.0.0"
+BACKEND_PORT = 8000
+DATABASE_URL = "postgresql+psycopg://sakhavpn:sakhavpn@localhost:5432/sakhavpn"
+REDIS_URL = "redis://localhost:6379/0"
+PROVIDER_BACKEND = "remnawave"
+YOOKASSA_SHOP_ID = "SHOP_ID"
+YOOKASSA_SECRET_KEY = "SET_IN_ENV"
+YOOKASSA_RETURN_URL = "https://t.me"
+
+# Storage
+CLIENTS_DB_FILE = "clients_db.json"
+PENDING_PAYMENTS_FILE = "pending_payments.json"
+REFERRALS_DB_FILE = "referrals_db.json"
+ACCOUNTING_LEDGER_FILE = "accounting_ledger.jsonl"
+ACCOUNTING_REPORTS_DIR = "reports"
+USER_DB_FILE = "user_db.json"
+
+# Test / referrals / reminders
+TEST_PERIOD_DURATION_DAYS = 3
+TEST_PERIOD_DATA_LIMIT_GB = 10
+REFERRAL_BONUS_DAYS = 7
+RENEWAL_NOTICE_DAYS = [7, 3, 1]
+EXPIRED_CHECK_INTERVAL_SECONDS = 3600
+MONTHLY_ADMIN_REPORT_TZ = "Asia/Shanghai"
+
+# Subscription model
+TRIAL_BUNDLE_CODE = "trial-lite"
+PAID_BUNDLE_CODE = "standard-global"
+TRIAL_DEVICE_LIMIT = 1
+PAID_DEVICE_LIMIT = 5
+
+# Remnawave
+REMNAWAVE_BASE_URL = "https://panel.example.com"
+REMNAWAVE_TOKEN = "SET_IN_ENV"
+REMNAWAVE_CADDY_TOKEN = ""
+REMNAWAVE_VERIFY_SSL = True
+REMNAWAVE_INTERNAL_SQUAD_PAID = "paid"
+REMNAWAVE_INTERNAL_SQUAD_TRIAL = "trial"
+REMNAWAVE_EXTERNAL_SQUAD_ANTIBLOCK = "antiblock-ru"
+ROUTE_PROFILES = [
+    {
+        "code": "standard-direct",
+        "name": "Standard Direct",
+        "entry_country": None,
+        "egress_country": None,
+        "routing_mode": "direct",
+        "is_antiblock": False,
+    },
+    {
+        "code": "ru-entry-eu-exit",
+        "name": "RU Entry -> EU Exit",
+        "entry_country": "RU",
+        "egress_country": "EU",
+        "routing_mode": "chained",
+        "is_antiblock": True,
+    },
+]
+LOCATION_CATALOG = [
+    {"key": "finland", "name": "Finland", "country_code": "FI", "route_profile_code": "standard-direct", "is_active": True, "is_trial_enabled": True, "is_antiblock": False, "sort_order": 10},
+    {"key": "germany", "name": "Germany", "country_code": "DE", "route_profile_code": "standard-direct", "is_active": True, "is_trial_enabled": True, "is_antiblock": False, "sort_order": 20},
+    {"key": "netherlands", "name": "Netherlands", "country_code": "NL", "route_profile_code": "standard-direct", "is_active": True, "is_trial_enabled": True, "is_antiblock": False, "sort_order": 30},
+    {"key": "antiblock-finland", "name": "AntiBlock Finland", "country_code": "FI", "route_profile_code": "ru-entry-eu-exit", "is_active": True, "is_trial_enabled": False, "is_antiblock": True, "sort_order": 110},
+    {"key": "antiblock-germany", "name": "AntiBlock Germany", "country_code": "DE", "route_profile_code": "ru-entry-eu-exit", "is_active": True, "is_trial_enabled": False, "is_antiblock": True, "sort_order": 120},
+]
+ACCESS_BUNDLES = [
+    {"code": "standard-global", "name": "Standard Global", "description": "Paid bundle", "is_trial": False, "device_limit": 5, "location_keys": ["finland", "germany", "netherlands", "antiblock-finland", "antiblock-germany"]},
+    {"code": "trial-lite", "name": "Trial Lite", "description": "Trial bundle", "is_trial": True, "device_limit": 1, "location_keys": ["finland", "germany"]},
+]
+REMNAWAVE_HOST_MAP = [
+    {"location_key": "finland", "provider_host_id": "finland", "host_key": "finland", "config_profile_key": "direct-eu", "visible": True, "hidden": False, "remark": "Finland"},
+    {"location_key": "germany", "provider_host_id": "germany", "host_key": "germany", "config_profile_key": "direct-eu", "visible": True, "hidden": False, "remark": "Germany"},
+    {"location_key": "netherlands", "provider_host_id": "netherlands", "host_key": "netherlands", "config_profile_key": "direct-eu", "visible": True, "hidden": False, "remark": "Netherlands"},
+    {"location_key": "antiblock-finland", "provider_host_id": "antiblock-finland", "host_key": "antiblock-finland", "config_profile_key": "entry-ru-antiblock", "visible": True, "hidden": False, "remark": "AntiBlock Finland"},
+    {"location_key": "antiblock-germany", "provider_host_id": "antiblock-germany", "host_key": "antiblock-germany", "config_profile_key": "entry-ru-antiblock", "visible": True, "hidden": False, "remark": "AntiBlock Germany"},
+]
+
+# Top-up disabled in the new commercial model
+DATA_TOP_UP_OPTIONS = {}
+
+# Legacy UI label map. Commercial pricing is duration-based and lives in app/catalog.py.
+SUBSCRIPTION_TIERS = {
+    "unlimited": {
+        "label": "VPN Unlimited",
+        "data_limit_gb": 0,
+        "price_rub_per_month": 0,
+        "price_kzt_per_month": 0,
+        "price_cny_per_month": 0,
+    },
+}
+
+# Multi-server setup
+DEFAULT_SERVER_KEY = "us1"
+SERVERS = {
+    "us1": {
+        "name": "Server US #1",
+        "panel_url": "http://panel-host-1:port",
+        "base_path": "/base-path",
+        "username": "XUI_USERNAME_HERE",
+        "password": "XUI_PASSWORD_HERE",
+        "inbound_id": 1,
+        "enabled": True,
+        "insecure_ssl": False,
+    },
+}
+
+# Legacy single-server fallback
+SERVER_NAME = "Server"
 XUI_PANEL_URL = "http://panel-host:port"
 XUI_PANEL_BASE_PATH = "/base-path"
 XUI_USERNAME = "XUI_USERNAME_HERE"
